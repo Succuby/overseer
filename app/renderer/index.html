@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src https: blob:;">
+  <title>Overseer</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span><span id="dash-name">Overseer</span></div>
+    <div class="summary" id="summary"></div>
+    <div class="spacer"></div>
+    <span class="credit" title="Charting library: TradingView Lightweight Charts™ (Apache-2.0), https://www.tradingview.com/ · API list: public-apis/public-apis (MIT)">Charts by TradingView</span>
+    <button id="btn-assistant" class="ai-btn" title="Ask the assistant to build cards for you">✦ Assistant</button>
+    <button id="btn-inventory" class="primary" title="Saved cards, ready-made API cards, the API catalog and popular sites">▦ Saved APIs</button>
+    <button id="btn-add-source" title="Track values on any website (runs in a hidden browser)">+ Website</button>
+    <button id="btn-add-api" title="Track a JSON / text API endpoint">+ API</button>
+    <button id="btn-add-card" title="Office, client, project, note, group, WhatsApp, Messenger, Teams, browser">+ Card ▾</button>
+    <select id="theme-select" title="Theme">
+      <option value="classic">Theme: Classic</option>
+      <option value="map">Theme: World map (green)</option>
+      <option value="map-black">Theme: World map (true black)</option>
+    </select>
+    <button id="btn-save" title="Save as launcher, export, import">💾 Save ▾</button>
+  </header>
+
+  <div class="workspace">
+    <main id="grid" class="grid"></main>
+    <section id="map" class="map" hidden></section>
+
+    <aside id="assistant" class="assistant" hidden>
+      <div class="inv-h">
+        <b>✦ Assistant</b>
+        <span class="muted small" id="ai-model"></span>
+        <div class="spacer"></div>
+        <button class="icon" id="ai-new" title="New conversation">⟲</button>
+        <button class="icon" id="ai-gear" title="AI settings: provider, key, model">⚙</button>
+        <button class="icon" id="ai-close" title="Close">✕</button>
+      </div>
+      <div class="ai-log" id="ai-log">
+        <div class="ai-hint">Tell me what you want to see, e.g.<br>
+          <button class="ai-ex">Bitcoin and Ethereum prices, and the weather in Bucharest</button>
+          <button class="ai-ex">Track the S&amp;P 500 from Yahoo Finance</button>
+          <button class="ai-ex">Earthquakes near Tokyo, pinned on the map</button>
+          <button class="ai-ex">Add an office in Berlin with a project card</button>
+        </div>
+      </div>
+      <form class="ai-input" id="ai-form">
+        <textarea id="ai-text" rows="2" placeholder="What do you want on your dashboard?" spellcheck="true"></textarea>
+        <button class="primary" id="ai-send">Send</button>
+      </form>
+      <div class="inv-foot" id="ai-foot">Runs on Claude Haiku 5.5 by default (about $0.001 per request). Your key stays on this PC, encrypted.</div>
+    </aside>
+
+    <aside id="inventory" class="inventory" hidden>
+      <div class="inv-h">
+        <b>Saved APIs</b>
+        <span class="muted small">drag a card onto the dashboard</span>
+        <div class="spacer"></div>
+        <button class="icon" id="inv-close" title="Close">✕</button>
+      </div>
+      <div class="inv-tabs" role="tablist">
+        <button data-tab="saved" class="on">Saved <span id="cnt-saved"></span></button>
+        <button data-tab="ready">Ready-made</button>
+        <button data-tab="catalog">APIs <span id="cnt-catalog"></span></button>
+        <button data-tab="sites">Sites <span id="cnt-sites"></span></button>
+      </div>
+      <div class="inv-search">
+        <input id="inv-q" type="search" placeholder="Search…" spellcheck="false">
+      </div>
+      <div class="inv-filters" id="inv-filters" hidden>
+        <select id="inv-cat"><option value="">All categories</option></select>
+        <label class="chk"><input type="checkbox" id="inv-ready" checked> Ready to use</label>
+        <label class="chk"><input type="checkbox" id="inv-nokey" checked> No key</label>
+      </div>
+      <div class="inv-body" id="inv-body"></div>
+      <div class="inv-foot" id="inv-foot"></div>
+    </aside>
+  </div>
+
+  <!-- simple one-field prompt -->
+  <dialog id="dlg">
+    <form method="dialog" class="dlg-body">
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-hint" class="muted"></p>
+      <input id="dlg-input" type="text" spellcheck="false" autocomplete="off">
+      <p id="dlg-error" class="error"></p>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="dlg-ok" value="ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- message box -->
+  <dialog id="msg">
+    <form method="dialog" class="dlg-body">
+      <h2 id="msg-title"></h2>
+      <div id="msg-text" class="msg-text"></div>
+      <div class="dlg-actions">
+        <button value="cancel" id="msg-cancel">Cancel</button>
+        <button value="ok" id="msg-ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- API setup -->
+  <dialog id="api-dlg" class="wide">
+    <form method="dialog" class="dlg-body api-body">
+      <div class="api-head">
+        <h2 id="api-title">Add an API</h2>
+        <div class="spacer"></div>
+        <button type="button" id="api-docs" hidden>Open docs ↗</button>
+      </div>
+      <p id="api-hint" class="muted"></p>
+      <div class="api-row">
+        <label class="grow">Endpoint URL<input id="api-url" type="text" spellcheck="false" placeholder="https://api.example.com/v1/price?symbol=BTC"></label>
+        <button type="button" id="api-fetch" class="primary">Fetch</button>
+      </div>
+      <div class="api-row">
+        <label class="grow">Name<input id="api-name" type="text" maxlength="60"></label>
+        <label>Refresh every
+          <select id="api-interval">
+            <option value="1">1 s</option><option value="2">2 s</option><option value="5">5 s</option>
+            <option value="10">10 s</option><option value="30">30 s</option><option value="60">1 min</option>
+            <option value="300">5 min</option><option value="900">15 min</option><option value="3600">1 hour</option>
+          </select>
+        </label>
+      </div>
+      <details id="api-headers-box">
+        <summary>API key / headers <span class="muted small">(stored encrypted)</span></summary>
+        <textarea id="api-headers" spellcheck="false" placeholder="X-Api-Key: your-key&#10;Authorization: Bearer …"></textarea>
+        <p class="muted small">Keys that go in the URL (e.g. <code>?apikey=…</code>) can simply stay in the URL.</p>
+      </details>
+      <div id="api-status" class="api-status"></div>
+      <div class="api-split">
+        <div class="api-tree" id="api-tree"><div class="muted pad">Press <b>Fetch</b>, then click a value in the response.</div></div>
+        <div class="api-side">
+          <div id="api-pick" class="api-pick" hidden>
+            <label>Selected value<div class="preview" id="api-preview"></div></label>
+            <code id="api-path" class="path"></code>
+            <label>Card name<input id="api-field-name" type="text" maxlength="60"></label>
+            <label>Card type
+              <select id="api-field-type">
+                <option value="chart">Stock chart</option>
+                <option value="number">Big number + sparkline</option>
+                <option value="text">Text / status</option>
+              </select>
+            </label>
+            <button type="button" id="api-add-field">+ Add this card</button>
+          </div>
+          <div>
+            <div class="muted small">Cards to create</div>
+            <ul id="api-pending" class="pending"></ul>
+            <div id="api-existing"></div>
+          </div>
+        </div>
+      </div>
+      <p id="api-error" class="error"></p>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button type="button" id="api-save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- choices for a ready-made card (place, pair, currency…) -->
+  <dialog id="param-dlg">
+    <form method="dialog" class="dlg-body">
+      <h2 id="param-title"></h2>
+      <p class="muted" id="param-hint">Each choice becomes its own card, so you can add one per region.</p>
+      <div id="param-fields" class="param-fields"></div>
+      <p id="param-error" class="error"></p>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button type="button" id="param-ok" class="primary">Add card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- results of scanning a site -->
+  <dialog id="scan-dlg" class="wide">
+    <form method="dialog" class="dlg-body">
+      <div class="api-head"><h2 id="scan-title">Scan</h2><div class="spacer"></div><button type="button" id="scan-again">Scan again</button></div>
+      <p class="muted" id="scan-status"></p>
+      <div id="scan-list" class="scan-list"></div>
+      <div class="dlg-actions">
+        <button value="cancel">Close</button>
+        <button type="button" id="scan-add" class="primary">Add selected</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- office / client / project editor -->
+  <dialog id="card-dlg">
+    <form method="dialog" class="dlg-body">
+      <h2 id="card-dlg-title">Edit</h2>
+      <label class="fld">Name<input id="cd-title" type="text" maxlength="80"></label>
+      <div class="fld" id="cd-logo-row">Logo / picture <span class="muted small">(becomes the pin on the world map)</span>
+        <div class="logo-row"><img id="cd-logo-prev" class="logo-prev" alt="" hidden><input id="cd-logo" type="file" accept="image/*"><button type="button" id="cd-logo-clear" hidden>Remove</button></div>
+      </div>
+      <label class="fld" id="cd-details-label">Details<textarea id="cd-details" rows="4"></textarea></label>
+      <label class="fld" id="cd-status-row">Status
+        <select id="cd-status"><option>Planned</option><option>Active</option><option>On hold</option><option>Done</option></select>
+      </label>
+      <div class="fld">Place <div class="logo-row"><span id="cd-loc" class="muted"></span><button type="button" id="cd-loc-btn">📍 Choose…</button></div></div>
+      <div class="fld" id="cd-links-row">Linked to <span class="muted small">(lines on the map)</span><div id="cd-links" class="links-box"></div></div>
+      <p id="cd-error" class="error"></p>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button type="button" id="cd-save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- AI settings -->
+  <dialog id="ai-dlg">
+    <form method="dialog" class="dlg-body ai-dlg-body">
+      <h2>Connect an AI</h2>
+      <p class="muted small">Pick a service and sign in with your account. No API keys to find or paste: the app connects itself and keeps the login encrypted on this PC.</p>
+      <div id="ai-logins" class="ai-logins"></div>
+      <label class="fld" id="ai-model-row">Model <span class="muted small" id="ai-model-for"></span>
+        <div class="logo-row"><select id="ai-model-sel"></select><button type="button" id="ai-model-load">Load list</button></div>
+      </label>
+      <details class="ai-adv">
+        <summary>Advanced: paste a key or use your own server</summary>
+        <label class="fld">Service
+          <select id="ai-provider"></select>
+        </label>
+        <label class="fld" id="ai-url-row">Base URL<input id="ai-url" type="text" spellcheck="false" placeholder="http://localhost:11434/v1"></label>
+        <label class="fld">API key <span class="muted small" id="ai-key-state"></span><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key (leave empty to keep the saved one)"></label>
+        <p class="muted small">Ollama on this PC is free and needs no key: http://localhost:11434/v1. The model must support tool calling.</p>
+      </details>
+      <p id="ai-error" class="error"></p>
+      <div class="dlg-actions">
+        <div class="spacer"></div>
+        <button value="cancel" formnovalidate>Close</button>
+        <button type="button" id="ai-save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="vendor/lightweight-charts.js"></script>
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="vendor/world-50m.js"></script>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/xterm-fit.js"></script>
+  <script src="parse.js"></script>
+  <script src="app.js"></script>
+  <script src="api-dialog.js"></script>
+  <script src="params.js"></script>
+  <script src="cards-extra.js"></script>
+  <script src="terminal.js"></script>
+  <script src="map.js"></script>
+  <script src="assistant-ui.js"></script>
+  <script src="inventory.js"></script>
+</body>
+</html>

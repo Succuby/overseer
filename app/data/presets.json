@@ -1,0 +1,941 @@
+{
+ "note": "Ready-made no-key API cards. Endpoints verified 2026-11-17. {param} placeholders are filled from the card's choices (place, pair, currency…); every choice makes its own card, so you can add one per region.",
+ "presets": [
+  {
+   "id": "fuel-prices",
+   "name": "Fuel prices",
+   "nameSuffix": " · {country}",
+   "fieldSuffix": " · {country}",
+   "category": "Travel & fuel",
+   "saved": true,
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Country (or a town in it)"
+    }
+   ],
+   "url": "https://openvan.camp/api/fuel/prices?source=rdash-dashboard",
+   "intervalSec": 3600,
+   "attribution": "OpenVan.camp (CC BY 4.0)",
+   "fields": [
+    {
+     "name": "Petrol per litre",
+     "path": [
+      "data",
+      "{country}",
+      "prices",
+      "gasoline"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Diesel per litre",
+     "path": [
+      "data",
+      "{country}",
+      "prices",
+      "diesel"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Premium petrol",
+     "path": [
+      "data",
+      "{country}",
+      "prices",
+      "gasoline_premium"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "LPG per litre",
+     "path": [
+      "data",
+      "{country}",
+      "prices",
+      "lpg"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Petrol change",
+     "path": [
+      "data",
+      "{country}",
+      "price_changes",
+      "gasoline"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Diesel change",
+     "path": [
+      "data",
+      "{country}",
+      "price_changes",
+      "diesel"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Currency",
+     "path": [
+      "data",
+      "{country}",
+      "currency"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "holidays-next",
+   "name": "Public holidays",
+   "nameSuffix": " · {country}",
+   "fieldSuffix": " · {country}",
+   "category": "Travel & fuel",
+   "saved": true,
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Country (or a town in it)"
+    }
+   ],
+   "url": "https://date.nager.at/api/v3/NextPublicHolidays/{country}",
+   "intervalSec": 21600,
+   "fields": [
+    {
+     "name": "Next holiday",
+     "path": [
+      "0",
+      "localName"
+     ],
+     "type": "text"
+    },
+    {
+     "name": "Next holiday date",
+     "path": [
+      "0",
+      "date"
+     ],
+     "type": "text"
+    },
+    {
+     "name": "Next holiday (English)",
+     "path": [
+      "0",
+      "name"
+     ],
+     "type": "text"
+    },
+    {
+     "name": "Holiday after",
+     "path": [
+      "1",
+      "localName"
+     ],
+     "type": "text"
+    },
+    {
+     "name": "Holiday after date",
+     "path": [
+      "1",
+      "date"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "wx-now",
+   "name": "Weather now",
+   "nameSuffix": " · {place}",
+   "fieldSuffix": " · {short}",
+   "category": "Weather",
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Place"
+    }
+   ],
+   "url": "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,precipitation,cloud_cover,pressure_msl&timezone=auto",
+   "intervalSec": 300,
+   "fields": [
+    {
+     "name": "Temperature °C",
+     "path": [
+      "current",
+      "temperature_2m"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Feels like °C",
+     "path": [
+      "current",
+      "apparent_temperature"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Humidity %",
+     "path": [
+      "current",
+      "relative_humidity_2m"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Wind km/h",
+     "path": [
+      "current",
+      "wind_speed_10m"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Rain mm",
+     "path": [
+      "current",
+      "precipitation"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Cloud cover %",
+     "path": [
+      "current",
+      "cloud_cover"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Pressure hPa",
+     "path": [
+      "current",
+      "pressure_msl"
+     ],
+     "type": "chart"
+    }
+   ]
+  },
+  {
+   "id": "wx-today",
+   "name": "Forecast today",
+   "nameSuffix": " · {place}",
+   "fieldSuffix": " · {short}",
+   "category": "Weather",
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Place"
+    }
+   ],
+   "url": "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=1",
+   "intervalSec": 1800,
+   "fields": [
+    {
+     "name": "High today °C",
+     "path": [
+      "daily",
+      "temperature_2m_max",
+      "0"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Low today °C",
+     "path": [
+      "daily",
+      "temperature_2m_min",
+      "0"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Chance of rain %",
+     "path": [
+      "daily",
+      "precipitation_probability_max",
+      "0"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "UV index",
+     "path": [
+      "daily",
+      "uv_index_max",
+      "0"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Sunrise",
+     "path": [
+      "daily",
+      "sunrise",
+      "0"
+     ],
+     "type": "text"
+    },
+    {
+     "name": "Sunset",
+     "path": [
+      "daily",
+      "sunset",
+      "0"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "name": "Air quality",
+   "nameSuffix": " · {place}",
+   "fieldSuffix": " · {short}",
+   "category": "Weather",
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Place"
+    }
+   ],
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={lat}&longitude={lon}&current=us_aqi,european_aqi,pm2_5,pm10,ozone",
+   "intervalSec": 600,
+   "fields": [
+    {
+     "name": "Air quality (US AQI)",
+     "path": [
+      "current",
+      "us_aqi"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Air quality (EU AQI)",
+     "path": [
+      "current",
+      "european_aqi"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "PM2.5 µg/m³",
+     "path": [
+      "current",
+      "pm2_5"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "PM10 µg/m³",
+     "path": [
+      "current",
+      "pm10"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Ozone µg/m³",
+     "path": [
+      "current",
+      "ozone"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "marine",
+   "name": "Sea & waves",
+   "nameSuffix": " · {place}",
+   "fieldSuffix": " · {short}",
+   "category": "Weather",
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Coastal place"
+    }
+   ],
+   "url": "https://marine-api.open-meteo.com/v1/marine?latitude={lat}&longitude={lon}&current=wave_height,sea_surface_temperature",
+   "intervalSec": 1800,
+   "fields": [
+    {
+     "name": "Wave height m",
+     "path": [
+      "current",
+      "wave_height"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Sea temperature °C",
+     "path": [
+      "current",
+      "sea_surface_temperature"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "quakes-near",
+   "name": "Earthquakes nearby (500 km, 7 days)",
+   "nameSuffix": " · {place}",
+   "fieldSuffix": " · {short}",
+   "category": "Science",
+   "params": [
+    {
+     "key": "place",
+     "type": "location",
+     "label": "Place"
+    }
+   ],
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude={lat}&longitude={lon}&maxradiuskm=500&minmagnitude=2.5&orderby=time&limit=20",
+   "intervalSec": 600,
+   "fields": [
+    {
+     "name": "Quakes nearby",
+     "path": [
+      "metadata",
+      "count"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "Latest nearby quake",
+     "path": [
+      "features",
+      "0",
+      "properties",
+      "title"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "coinbase-spot",
+   "name": "Coinbase {pair}",
+   "category": "Crypto",
+   "params": [
+    {
+     "key": "pair",
+     "type": "text",
+     "label": "Pair",
+     "default": "BTC-USD",
+     "suggest": [
+      "BTC-USD",
+      "ETH-USD",
+      "SOL-USD",
+      "XRP-USD",
+      "DOGE-USD",
+      "ADA-USD",
+      "BTC-EUR",
+      "ETH-EUR",
+      "LTC-USD",
+      "LINK-USD"
+     ]
+    }
+   ],
+   "url": "https://api.coinbase.com/v2/prices/{pair}/spot",
+   "intervalSec": 2,
+   "fields": [
+    {
+     "name": "{pair} · Coinbase",
+     "path": [
+      "data",
+      "amount"
+     ],
+     "type": "chart"
+    }
+   ]
+  },
+  {
+   "id": "binance-ticker",
+   "name": "Binance {symbol}",
+   "category": "Crypto",
+   "params": [
+    {
+     "key": "symbol",
+     "type": "text",
+     "label": "Symbol",
+     "default": "BTCUSDT",
+     "suggest": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "DOGEUSDT",
+      "ADAUSDT",
+      "PEPEUSDT",
+      "ETHBTC"
+     ]
+    }
+   ],
+   "url": "https://api.binance.com/api/v3/ticker/24hr?symbol={symbol}",
+   "intervalSec": 1,
+   "fields": [
+    {
+     "name": "{symbol} · Binance",
+     "path": [
+      "lastPrice"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "{symbol} 24h change %",
+     "path": [
+      "priceChangePercent"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "{symbol} 24h volume",
+     "path": [
+      "quoteVolume"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "coingecko-coin",
+   "name": "CoinGecko {coin} in {vs}",
+   "category": "Crypto",
+   "params": [
+    {
+     "key": "coin",
+     "type": "text",
+     "label": "Coin id",
+     "default": "bitcoin",
+     "suggest": [
+      "bitcoin",
+      "ethereum",
+      "solana",
+      "ripple",
+      "dogecoin",
+      "cardano",
+      "tether",
+      "binancecoin",
+      "monero",
+      "litecoin"
+     ]
+    },
+    {
+     "key": "vs",
+     "type": "select",
+     "label": "Currency",
+     "default": "usd",
+     "options": [
+      "usd",
+      "eur",
+      "gbp",
+      "jpy",
+      "ron",
+      "chf",
+      "cad",
+      "aud",
+      "btc"
+     ]
+    }
+   ],
+   "url": "https://api.coingecko.com/api/v3/simple/price?ids={coin}&vs_currencies={vs}&include_24hr_change=true&include_market_cap=true",
+   "intervalSec": 30,
+   "fields": [
+    {
+     "name": "{coin} ({vs})",
+     "path": [
+      "{coin}",
+      "{vs}"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "{coin} 24h change %",
+     "path": [
+      "{coin}",
+      "{vs}_24h_change"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "{coin} market cap",
+     "path": [
+      "{coin}",
+      "{vs}_market_cap"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "kraken-btc",
+   "name": "Kraken",
+   "category": "Crypto",
+   "url": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+   "intervalSec": 2,
+   "fields": [
+    {
+     "name": "BTC/USD · Kraken",
+     "path": [
+      "result",
+      "XXBTZUSD",
+      "c",
+      "0"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "BTC 24h volume · Kraken",
+     "path": [
+      "result",
+      "XXBTZUSD",
+      "v",
+      "1"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "bitstamp-btc",
+   "name": "Bitstamp",
+   "category": "Crypto",
+   "url": "https://www.bitstamp.net/api/v2/ticker/btcusd/",
+   "intervalSec": 2,
+   "fields": [
+    {
+     "name": "BTC/USD · Bitstamp",
+     "path": [
+      "last"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "BTC 24h change % · Bitstamp",
+     "path": [
+      "percent_change_24"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "mempool-height",
+   "name": "mempool.space",
+   "category": "Crypto",
+   "url": "https://mempool.space/api/blocks/tip/height",
+   "intervalSec": 30,
+   "fields": [
+    {
+     "name": "Bitcoin block height",
+     "path": [],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "mempool-fees",
+   "name": "mempool.space fees",
+   "category": "Crypto",
+   "url": "https://mempool.space/api/v1/fees/recommended",
+   "intervalSec": 30,
+   "fields": [
+    {
+     "name": "BTC fastest fee (sat/vB)",
+     "path": [
+      "fastestFee"
+     ],
+     "type": "chart"
+    }
+   ]
+  },
+  {
+   "id": "fx",
+   "name": "Exchange rates from {base}",
+   "category": "Currency",
+   "params": [
+    {
+     "key": "base",
+     "type": "select",
+     "label": "From",
+     "default": "USD",
+     "options": [
+      "USD",
+      "EUR",
+      "GBP",
+      "RON",
+      "CHF",
+      "JPY",
+      "CAD",
+      "AUD",
+      "CNY",
+      "INR",
+      "PLN",
+      "HUF",
+      "TRY",
+      "SEK",
+      "NOK"
+     ]
+    },
+    {
+     "key": "to",
+     "type": "select",
+     "label": "To",
+     "default": "EUR",
+     "options": [
+      "EUR",
+      "USD",
+      "GBP",
+      "RON",
+      "CHF",
+      "JPY",
+      "CAD",
+      "AUD",
+      "CNY",
+      "INR",
+      "PLN",
+      "HUF",
+      "TRY",
+      "SEK",
+      "NOK"
+     ]
+    }
+   ],
+   "url": "https://open.er-api.com/v6/latest/{base}",
+   "intervalSec": 3600,
+   "fields": [
+    {
+     "name": "{base} → {to}",
+     "path": [
+      "rates",
+      "{to}"
+     ],
+     "type": "chart"
+    }
+   ]
+  },
+  {
+   "id": "iss",
+   "name": "Where the ISS at?",
+   "category": "Science",
+   "url": "https://api.wheretheiss.at/v1/satellites/25544",
+   "intervalSec": 5,
+   "fields": [
+    {
+     "name": "ISS latitude",
+     "path": [
+      "latitude"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "ISS longitude",
+     "path": [
+      "longitude"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "ISS speed km/h",
+     "path": [
+      "velocity"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "ISS altitude km",
+     "path": [
+      "altitude"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "ISS visibility",
+     "path": [
+      "visibility"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "astros",
+   "name": "Open Notify",
+   "category": "Science",
+   "url": "http://api.open-notify.org/astros.json",
+   "intervalSec": 3600,
+   "fields": [
+    {
+     "name": "People in space",
+     "path": [
+      "number"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "usgs-quakes",
+   "name": "USGS earthquakes (world)",
+   "category": "Science",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
+   "intervalSec": 60,
+   "fields": [
+    {
+     "name": "Earthquakes, past hour",
+     "path": [
+      "metadata",
+      "count"
+     ],
+     "type": "chart"
+    },
+    {
+     "name": "Latest earthquake",
+     "path": [
+      "features",
+      "0",
+      "properties",
+      "title"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "gh-repo",
+   "name": "GitHub {repo}",
+   "category": "Development",
+   "params": [
+    {
+     "key": "repo",
+     "type": "text",
+     "label": "Repository (owner/name)",
+     "default": "public-apis/public-apis",
+     "suggest": [
+      "kalil0321/reverse-api-engineer",
+      "electron/electron",
+      "microsoft/vscode",
+      "torvalds/linux"
+     ]
+    }
+   ],
+   "url": "https://api.github.com/repos/{repo}",
+   "intervalSec": 900,
+   "fields": [
+    {
+     "name": "{repo} ★ stars",
+     "path": [
+      "stargazers_count"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "{repo} open issues",
+     "path": [
+      "open_issues_count"
+     ],
+     "type": "number"
+    },
+    {
+     "name": "{repo} forks",
+     "path": [
+      "forks_count"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "npm-pkg",
+   "name": "npm {pkg}",
+   "category": "Development",
+   "params": [
+    {
+     "key": "pkg",
+     "type": "text",
+     "label": "Package",
+     "default": "electron",
+     "suggest": [
+      "electron",
+      "react",
+      "vue",
+      "lightweight-charts",
+      "typescript"
+     ]
+    }
+   ],
+   "url": "https://api.npmjs.org/downloads/point/last-day/{pkg}",
+   "intervalSec": 3600,
+   "fields": [
+    {
+     "name": "{pkg} downloads/day",
+     "path": [
+      "downloads"
+     ],
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "chuck",
+   "name": "chucknorris.io",
+   "category": "Fun",
+   "url": "https://api.chucknorris.io/jokes/random",
+   "intervalSec": 60,
+   "fields": [
+    {
+     "name": "Chuck Norris fact",
+     "path": [
+      "value"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "advice",
+   "name": "Advice Slip",
+   "category": "Fun",
+   "url": "https://api.adviceslip.com/advice",
+   "intervalSec": 60,
+   "fields": [
+    {
+     "name": "Advice",
+     "path": [
+      "slip",
+      "advice"
+     ],
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "catfact",
+   "name": "Cat Facts",
+   "category": "Fun",
+   "url": "https://catfact.ninja/fact",
+   "intervalSec": 60,
+   "fields": [
+    {
+     "name": "Cat fact",
+     "path": [
+      "fact"
+     ],
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

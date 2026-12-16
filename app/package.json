@@ -1,0 +1,74 @@
+{
+  "name": "live-dashboard",
+  "productName": "Overseer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Overseer: live dashboards built from websites and free APIs, on a world map.",
+  "main": "main.js",
+  "scripts": {
+    "postinstall": "node scripts/vendor.js",
+    "start": "electron .",
+    "smoke": "node scripts/smoke.js",
+    "repro:signin": "node scripts/smoke.js --repro",
+    "check:map-radio": "node scripts/smoke.js --radio",
+    "prescan": "node scripts/smoke.js --prescan",
+    "check-apis": "node scripts/check-catalog.js",
+    "package": "electron-packager . \"Live Dashboard\" --platform=win32 --arch=x64 --out=release --overwrite --asar.unpack=**/node_modules/node-pty/** --ignore=^/release --ignore=^/smoke-out --app-copyright=\"Charts: TradingView Lightweight Charts (Apache-2.0)\"",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.9.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "d3": "^7.9.0",
+    "lightweight-charts": "4.2.0",
+    "node-pty": "^1.1.0",
+    "openai": "^7.57.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "33.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Se.To. aka Succuby",
+  "build": {
+    "appId": "quest.bootybay.overseer",
+    "productName": "Overseer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!release/**",
+      "!dist/**",
+      "!smoke-out/**",
+      "!test/**",
+      "!scripts/**",
+      "!**/*.md"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/node-pty/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "executableName": "Overseer",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Overseer",
+      "artifactName": "Overseer-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
