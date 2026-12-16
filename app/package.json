@@ -70,5 +70,6 @@
       "artifactName": "Overseer-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": false
     }
-  }
+  },
+  "license": "MIT"
 }

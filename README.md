@@ -27,3 +27,7 @@ npm run dist         # → app\dist\Overseer-Setup-<version>.exe
 ```
 
 More detail on every feature: [`app/README.md`](app/README.md). Design notes: [`prep.md`](prep.md).
+
+## License
+
+MIT, © 2026 Tomoroga Cezar-Severus. See [LICENSE](LICENSE).
