@@ -1,0 +1,245 @@
+{
+  "note": "Popular sites that suit live dashboards. 'Scan' opens a site hidden, watches it and suggests its most relevant data (live-changing values, prominent numbers, the JSON feeds it polls most).",
+  "sites": [
+    {
+      "name": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "CoinGecko",
+      "url": "https://www.coingecko.com/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Yahoo Finance · S&P 500",
+      "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Yahoo Finance · Bitcoin",
+      "url": "https://finance.yahoo.com/quote/BTC-USD/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Google Finance · Nasdaq",
+      "url": "https://www.google.com/finance/quote/.IXIC:INDEXNASDAQ",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "MarketWatch",
+      "url": "https://www.marketwatch.com/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Investing.com · Gold",
+      "url": "https://www.investing.com/commodities/gold",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Kitco · Gold",
+      "url": "https://www.kitco.com/charts/gold",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "CNN Fear & Greed",
+      "url": "https://edition.cnn.com/markets/fear-and-greed",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Etherscan gas tracker",
+      "url": "https://etherscan.io/gastracker",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "X-rates · EUR table",
+      "url": "https://www.x-rates.com/table/?from=EUR&amount=1",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Worldometer · population",
+      "url": "https://www.worldometers.info/world-population/",
+      "category": "Live counters"
+    },
+    {
+      "name": "Worldometer",
+      "url": "https://www.worldometers.info/",
+      "category": "Live counters"
+    },
+    {
+      "name": "time.is",
+      "url": "https://time.is/",
+      "category": "Live counters"
+    },
+    {
+      "name": "US Debt Clock",
+      "url": "https://www.usdebtclock.org/",
+      "category": "Live counters"
+    },
+    {
+      "name": "timeanddate · London weather",
+      "url": "https://www.timeanddate.com/weather/uk/london",
+      "category": "Weather & space"
+    },
+    {
+      "name": "NOAA space weather",
+      "url": "https://www.swpc.noaa.gov/",
+      "category": "Weather & space"
+    },
+    {
+      "name": "Where the ISS at? (site)",
+      "url": "https://wheretheiss.at/",
+      "category": "Weather & space"
+    },
+    {
+      "name": "EMSC earthquakes",
+      "url": "https://www.emsc-csem.org/",
+      "category": "Weather & space"
+    },
+    {
+      "name": "Is YouTube down?",
+      "url": "https://downforeveryoneorjustme.com/youtube",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Is Discord down?",
+      "url": "https://downforeveryoneorjustme.com/discord",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Downdetector",
+      "url": "https://downdetector.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "GitHub status",
+      "url": "https://www.githubstatus.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "OpenAI status",
+      "url": "https://status.openai.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Anthropic status",
+      "url": "https://status.anthropic.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Cloudflare status",
+      "url": "https://www.cloudflarestatus.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Discord status",
+      "url": "https://discordstatus.com/",
+      "category": "Status & outages"
+    },
+    {
+      "name": "Steam · players online",
+      "url": "https://store.steampowered.com/stats/",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "SteamCharts",
+      "url": "https://steamcharts.com/",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "TwitchTracker",
+      "url": "https://twitchtracker.com/",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "Lichess",
+      "url": "https://lichess.org/",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "Kworb · Spotify global daily",
+      "url": "https://kworb.net/spotify/country/global_daily.html",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "ESPN",
+      "url": "https://www.espn.com/",
+      "category": "Sports"
+    },
+    {
+      "name": "BBC Sport · football scores",
+      "url": "https://www.bbc.com/sport/football/scores-fixtures",
+      "category": "Sports"
+    },
+    {
+      "name": "FlashScore",
+      "url": "https://www.flashscore.com/",
+      "category": "Sports"
+    },
+    {
+      "name": "Formula 1",
+      "url": "https://www.formula1.com/",
+      "category": "Sports"
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "category": "News & social"
+    },
+    {
+      "name": "Reddit · popular",
+      "url": "https://www.reddit.com/r/popular/",
+      "category": "News & social"
+    },
+    {
+      "name": "BBC News",
+      "url": "https://www.bbc.com/news",
+      "category": "News & social"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/",
+      "category": "News & social"
+    },
+    {
+      "name": "GitHub trending",
+      "url": "https://github.com/trending",
+      "category": "News & social"
+    },
+    {
+      "name": "Wikipedia · main page",
+      "url": "https://en.wikipedia.org/wiki/Main_Page",
+      "category": "News & social"
+    },
+    {
+      "name": "Google Trends · trending now",
+      "url": "https://trends.google.com/trending",
+      "category": "News & social"
+    },
+    {
+      "name": "Amazon best sellers",
+      "url": "https://www.amazon.com/Best-Sellers/zgbs",
+      "category": "Shopping"
+    },
+    {
+      "name": "Binance · BTC/USDT",
+      "url": "https://www.binance.com/en/trade/BTC_USDT",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Ultrasound.money · ETH supply",
+      "url": "https://ultrasound.money/",
+      "category": "Finance & crypto"
+    },
+    {
+      "name": "Steam · top sellers",
+      "url": "https://store.steampowered.com/search/?filter=topsellers",
+      "category": "Gaming & streaming"
+    },
+    {
+      "name": "Speedtest · global index",
+      "url": "https://www.speedtest.net/global-index",
+      "category": "Live counters"
+    }
+  ]
+}
